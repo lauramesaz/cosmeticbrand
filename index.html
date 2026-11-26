@@ -282,15 +282,99 @@ h2{font-size:clamp(34px,4.6vw,58px);line-height:1.03}
   .js .aparece,.js .estudio .entra{opacity:1;transform:none}
 }
 .captura .aparece,.captura .estudio .entra{opacity:1!important;transform:none!important;animation:none!important}
+
+/* ===================== TEMA CLARO (26-nov): fondo blanco + acento fucsia para "Diseñar" ===================== */
+:root{--fondo:#fff;--suave:#f7f4f9;--acento:#c4169c;--acento-vivo:#a40f82;--acento-suave:#fdeef8;--tenue-osc:var(--tenue);--linea-osc:var(--linea)}
+body{background:#fff}
+.grano::after{mix-blend-mode:multiply;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .45 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.btn{background:var(--tinta);color:#fff;box-shadow:0 18px 36px -18px rgba(40,10,60,.55)}
+.btn:hover{box-shadow:0 24px 44px -18px rgba(40,10,60,.7)}
+.btn .flecha{background:#fff;color:var(--tinta)}
+.btn.acento{background:var(--acento);color:#fff;box-shadow:0 18px 40px -14px rgba(196,22,156,.65)}
+.btn.acento:hover{background:var(--acento-vivo);box-shadow:0 24px 48px -14px rgba(196,22,156,.8)}
+.btn.acento .flecha{background:#fff;color:var(--acento)}
+.btn .chispa{width:20px;height:20px;flex:none;margin-left:-6px}
+.btn.grande{min-height:62px;padding:0 10px 0 28px;font-size:17.5px}
+.btn.grande .flecha{width:42px;height:42px}
+/* brillo que recorre el botón principal (una vez cada 6 s, suave) */
+.btn.acento{position:relative;overflow:hidden}
+.btn.acento::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-110%);animation:recorre 6s var(--lujo) 1.2s infinite}
+@keyframes recorre{0%{transform:translateX(-110%)}22%,100%{transform:translateX(110%)}}
+.cabecera{color:var(--tinta)}
+.cabecera.solida{border-color:var(--linea)}
+.cabecera.solida::before{background:rgba(255,255,255,.85)}
+.cabecera .acciones{display:flex;gap:8px;align-items:center}
+.cabecera .btn{background:#fff;color:var(--tinta);border:1px solid var(--linea);box-shadow:none}
+.cabecera .btn .flecha{background:var(--tinta);color:#fff}
+.cabecera .btn.acento{background:var(--acento);color:#fff;border-color:var(--acento)}
+.cabecera .btn.acento .flecha{background:#fff;color:var(--acento)}
+/* portada */
+.estudio{background:#fff;color:var(--tinta)}
+.estudio::before{background:radial-gradient(45% 60% at 78% 42%,rgba(201,166,255,.38),transparent 70%),radial-gradient(35% 45% at 96% 88%,rgba(255,182,232,.42),transparent 70%),radial-gradient(30% 40% at 8% 10%,rgba(255,214,240,.35),transparent 70%)}
+.estudio .ceja,.estudio .lead,.estudio .nota{color:var(--tenue)}
+.estudio h1 span{color:#9b95a3}
+.cta-hero{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:34px}
+.link-wa{font-size:15.5px;font-weight:600;color:var(--tinta);text-decoration:underline;text-decoration-color:rgba(18,16,21,.25);text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
+.link-wa:hover{text-decoration-color:var(--acento)}
+.como{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:560px}
+.como li{display:flex;flex-direction:column;gap:8px;padding:14px 12px;border-radius:16px;background:rgba(255,255,255,.75);border:1px solid var(--linea);font-size:13.5px;line-height:1.3;color:var(--tinta)}
+.como b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--acento-suave);color:var(--acento);font-size:12.5px}
+.sellos{border-color:var(--linea);color:var(--tenue)}
+.sellos b{color:var(--tinta)}
+.foto{-webkit-mask-image:none;mask-image:none;border-radius:30px;box-shadow:0 60px 100px -50px rgba(60,20,90,.6);cursor:pointer}
+.toca{position:absolute;left:50%;top:6%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:8px;white-space:nowrap;font:600 13.5px var(--texto);color:#fff;padding:9px 16px;border-radius:999px;background:rgba(196,22,156,.92);box-shadow:0 12px 30px -10px rgba(196,22,156,.7);pointer-events:none;animation:flota 3.2s ease-in-out infinite}
+.toca svg{width:16px;height:16px}
+@keyframes flota{50%{transform:translate(-50%,-5px)}}
+.mesa{background:rgba(255,255,255,.9);border:1px solid var(--linea);box-shadow:0 30px 60px -30px rgba(60,20,90,.35)}
+.fila small{color:var(--tenue)}
+.prod{color:var(--tenue)}
+.prod:hover{color:var(--tinta)}
+.prod[aria-pressed=true]{background:var(--tinta);color:#fff}
+.abrir-estudio{background:var(--acento);color:#fff;box-shadow:0 18px 40px -14px rgba(196,22,156,.6)}
+.abrir-estudio svg{color:#fff}
+/* línea completa */
+.coleccion{background:transparent;color:var(--tinta);margin:0;border-radius:0;overflow:visible}
+.coleccion .ceja,.coleccion .lead{color:var(--tenue)}
+.fila-fotos{max-width:1400px;margin-inline:auto;border-radius:clamp(20px,3vw,34px);overflow:hidden;box-shadow:0 50px 90px -50px rgba(60,20,90,.55)}
+.fila-fotos::after{display:none}
+/* calculadora */
+.resultado{background:linear-gradient(160deg,#fbf6fd,#f3ebfa);color:var(--tinta);border:1px solid #ece2f3}
+.resultado::before{background:radial-gradient(circle,rgba(255,150,225,.45),transparent 65%)}
+.resultado small,.resultado .anual,.resultado .nota{color:var(--tenue)}
+.resultado .anual b{color:var(--tinta)}
+/* secciones que eran negras */
+.oscuro{background:var(--suave);color:var(--tinta)}
+.oscuro .ceja,.oscuro .lead{color:var(--tenue)}
+.lineas{border-color:var(--linea)}
+.linea{border-color:var(--linea)}
+.linea::before{background:linear-gradient(90deg,rgba(196,22,156,.08),rgba(140,80,255,.06) 60%,transparent)}
+.linea .n,.linea p,.linea .para i{color:var(--tenue)}
+.linea .para{color:var(--tinta)}
+.cierre::before{background:radial-gradient(50% 60% at 50% 100%,rgba(201,166,255,.45),transparent 70%)}
+.cierre .nota{color:var(--tenue)}
+.pie{border-color:var(--linea);color:var(--tenue)}
+.pie .logo{color:var(--tinta)}
+.barra{background:rgba(255,255,255,.94);border-color:var(--linea)}
+@media (max-width:640px){
+  .cabecera .btn.wa{display:none}
+  .cta-hero{margin-top:22px}
+  .cta-hero .btn{width:100%}
+  .cta-hero .link-wa{width:100%;justify-content:center}
+  .como{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}
+  .como li{flex-direction:row;align-items:center;padding:10px 12px}
+  .foto{border-radius:24px}
+  .vitrina{margin:10px 0 0}
+  .fila-fotos{border-radius:0}
+}
 </style>
-<link rel="stylesheet" href="assets/estudio-app.css?v=3">
+<link rel="stylesheet" href="assets/estudio-app.css?v=7">
 </head>
 <body>
 
 <header class="cabecera" id="cabecera">
   <div class="env">
     <a class="logo" href="#inicio" aria-label="CosmeticBrand, inicio"><b>C</b>osmetic<b>B</b>rand</a>
-    <a class="btn wa" data-msg="cabecera" href="#">Asesoría<span class="largo">&#8202;por WhatsApp</span><span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <div class="acciones"><a class="btn wa" data-msg="cabecera" href="#">Asesoría<span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><button type="button" class="btn acento" data-abrir-estudio>Diseñar<span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button></div>
   </div>
 </header>
 
@@ -303,14 +387,14 @@ h2{font-size:clamp(34px,4.6vw,58px);line-height:1.03}
       <span class="ceja entra">Estudio de marca propia</span>
       <h1 id="titulo" class="entra">Diseña en vivo la línea de cosméticos de tu marca. <span>Nosotros la fabricamos.</span></h1>
       <p class="lead entra">Escribe tu marca, elige el envase y la etiqueta, y míralo en vivo. Así de exclusivos hacemos splash, perfumes, cremas y geles para que cada cliente se lleve algo más de tu tienda.</p>
-      <form class="firma entra" id="form-marca" autocomplete="off">
-        <label for="marca">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg>
-          <input id="marca" name="marca" maxlength="22" placeholder="Escribe tu marca en la etiqueta" aria-label="Nombre de tu marca">
-        </label>
-        <button class="btn" type="submit">Diseñar mi producto<span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
-      </form>
-      <p class="nota entra">Gratis y en 1 minuto. Al final se lo envías a una asesora por WhatsApp.</p>
+      <div class="cta-hero entra">
+        <button type="button" class="btn acento grande" data-abrir-estudio><svg class="chispa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Diseñar mi producto<span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+        <a class="link-wa wa" data-msg="portada" href="#">o habla con una asesora</a>
+      </div>
+      <ol class="como entra" aria-label="Cómo funciona">
+        <li><b>1</b>Escribe tu marca</li><li><b>2</b>Elige el envase</li><li><b>3</b>Viste la etiqueta</li><li><b>4</b>Envíalo a una asesora</li>
+      </ol>
+      <p class="nota entra">Gratis, en 1 minuto y sin registrarte.</p>
       <div class="sellos entra">
         <div><b>Diseño exclusivo</b>para cada cliente</div>
         <div><b>Desarrollo propio</b>e innovación</div>
@@ -319,7 +403,8 @@ h2{font-size:clamp(34px,4.6vw,58px);line-height:1.03}
     </div>
 
     <div class="vitrina" id="vitrina">
-      <div class="foto" id="foto">
+      <div class="foto" id="foto" data-abrir-estudio role="button" aria-label="Diseñar mi producto" tabindex="0">
+        <span class="toca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0-1.5a1.5 1.5 0 013 0V11m0-1a1.5 1.5 0 013 0v4a6 6 0 01-6 6h-1a6 6 0 01-5-2.7L4.6 14a1.5 1.5 0 012.5-1.6L9 15"/></svg>Toca y diseña el tuyo</span>
         <div class="toma on" data-p="perfume"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EEBPGDLtm2PxOCJZ18SHldD4hQ/hf_20261126_225455_09dec43f-f476-4f12-8096-1ce7dda876f0.png" alt="Perfume con tu marca en la etiqueta" fetchpriority="high"><div class="etq" style="left:32.6%;top:46.8%;width:35%;height:17.8%"><b class="marca">Tu marca</b><span class="tipo">Eau de parfum</span></div></div>
         <div class="toma" data-p="splash"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EEBPGDLtm2PxOCJZ18SHldD4hQ/hf_20261126_225455_fcdf8db3-2cf3-4c5a-95ae-13e11c0d1349.png" alt="Body splash con tu marca" loading="lazy"><div class="etq" style="left:37.7%;top:41.9%;width:24.9%;height:34.7%"><b class="marca">Tu marca</b><span class="linea-fina"></span><span class="tipo">Body splash</span></div></div>
         <div class="toma" data-p="crema"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EEBPGDLtm2PxOCJZ18SHldD4hQ/hf_20261126_225455_ba6b2eba-05fc-4a7b-820e-c6db6aa51497.png" alt="Crema corporal con tu marca" loading="lazy"><div class="etq" style="left:21.2%;top:53.8%;width:58.2%;height:14.8%"><b class="marca">Tu marca</b><span class="tipo">Crema corporal</span></div></div>
@@ -359,7 +444,7 @@ h2{font-size:clamp(34px,4.6vw,58px);line-height:1.03}
     <div class="etq" style="left:82.1%;top:38%;width:9.3%;height:38%"><b class="marca">Tu marca</b><span class="tipo">Limpiador</span></div>
   </div></div>
   <p class="desliza">Desliza para ver toda la línea →</p>
-  <div style="display:flex;justify-content:center;padding:8px var(--lado) clamp(48px,6vw,80px)"><button type="button" class="btn" data-abrir-estudio>Diseñar mi producto<span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button></div>
+  <div style="display:flex;justify-content:center;padding:8px var(--lado) clamp(48px,6vw,80px)"><button type="button" class="btn acento grande" data-abrir-estudio><svg class="chispa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Diseñar mi producto<span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button></div>
 </section>
 
 <!-- 3 · LO QUE PASA EN TU TIENDA -->
@@ -476,8 +561,8 @@ h2{font-size:clamp(34px,4.6vw,58px);line-height:1.03}
   <div class="env">
     <span class="ceja aparece">Tu próxima colección</span>
     <h2 id="t-cierre" class="aparece">Puede tener aroma. Y tu nombre.</h2>
-    <a class="btn wa aparece" data-msg="cierre" href="#">Quiero mi línea propia<span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-    <p class="nota">Te responde una asesora por WhatsApp</p>
+    <button type="button" class="btn acento grande aparece" data-abrir-estudio><svg class="chispa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Diseñar mi producto<span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+    <a class="link-wa wa" data-msg="cierre" href="#">o escríbenos por WhatsApp</a>
     <footer class="pie">
       <span class="logo"><b>C</b>osmetic<b>B</b>rand SAS</span>
       <span>Cosméticos de marca propia · Colombia</span>
@@ -506,33 +591,34 @@ h2{font-size:clamp(34px,4.6vw,58px);line-height:1.03}
       <div class="panel-scroll">
         <section class="panel-paso on" data-paso="1">
           <span class="num">Paso 1</span>
-          <h3>¿Cómo se llama tu marca?</h3>
-          <p>Escríbela y mírala impresa en el frasco, al instante.</p>
-          <label class="campo-grande"><input id="app-marca" maxlength="22" placeholder="Ej. Casa Lunaria" autocomplete="off" aria-label="Nombre de tu marca"></label>
-          <div class="grupo"><small>¿Qué producto quieres hacer?</small><div class="chips-app" id="productos-app"></div>
+          <h3>Escribe el nombre de tu marca</h3>
+          <p>Aparece impreso en el frasco mientras escribes.</p>
+          <label class="campo-grande" id="campo-marca"><input id="app-marca" maxlength="22" placeholder="Toca aquí y escribe tu marca" autocomplete="off" aria-label="Nombre de tu marca"></label>
+          <p class="aviso" role="alert">Escribe el nombre de tu marca para continuar.</p>
+          <div class="grupo"><small>¿Qué producto quieres hacer? <em>Toca uno</em></small><div class="chips-app" id="productos-app"></div>
             <label class="campo" id="campo-otro" hidden><input id="app-otro" maxlength="26" placeholder="Escribe tu producto" autocomplete="off" aria-label="Tu producto"></label>
             <span class="ayuda">Te recomendamos el envase ideal para ese producto.</span></div>
           <div class="grupo"><small>Aroma o detalle <em>Opcional</em></small><label class="campo" style="margin-top:0"><input id="app-detalle" maxlength="26" placeholder="Ej. Vainilla y coco" autocomplete="off" aria-label="Aroma o detalle"></label></div>
         </section>
         <section class="panel-paso" data-paso="2">
           <span class="num">Paso 2</span>
-          <h3>Elige el envase</h3>
-          <p>Los más pedidos por las marcas, en vidrio y en plástico.</p>
+          <h3>Toca el envase que más te guste</h3>
+          <p>Te marcamos en fucsia el recomendado para tu producto.</p>
           <div class="filtros"><button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button><button type="button" class="filtro" data-filtro="vidrio" aria-pressed="false">Vidrio</button><button type="button" class="filtro" data-filtro="pet" aria-pressed="false">Plástico</button></div>
           <div class="envases" id="envases"></div>
         </section>
         <section class="panel-paso" data-paso="3">
           <span class="num">Paso 3</span>
-          <h3>Viste la etiqueta</h3>
-          <p>Prueba combinaciones: el frasco cambia al tocar.</p>
+          <h3>Elige cómo se ve la etiqueta</h3>
+          <p>Toca un estilo, un papel y una tinta. El frasco cambia al instante.</p>
           <div class="grupo"><small>Estilo de letra</small><div class="plantillas" id="plantillas"></div></div>
           <div class="grupo"><small>Papel</small><div class="colores" id="papeles"></div></div>
           <div class="grupo"><small>Tinta</small><div class="colores" id="tintas-app"></div></div>
         </section>
         <section class="panel-paso" data-paso="4">
           <span class="num">Paso 4</span>
-          <h3>Tu producto está listo</h3>
-          <p>Revisa y cambia lo que quieras. Luego envíalo o guárdalo.</p>
+          <h3>¡Tu producto está listo!</h3>
+          <p>Envíaselo a una asesora y te ayudamos a hacerlo realidad. Si quieres cambiar algo, toca "Cambiar".</p>
           <div class="resumen" id="resumen"></div>
           <div class="acciones-final">
             <button type="button" class="btn" id="enviar-diseno"><span class="txt">Enviar mi diseño a una asesora</span><span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
@@ -543,12 +629,13 @@ h2{font-size:clamp(34px,4.6vw,58px);line-height:1.03}
         </section>
       </div>
       <div class="panel-pie">
+        <div class="guia" id="guia" role="status" aria-live="polite"></div>
         <button type="button" class="btn atras" id="atras"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg><span class="txt">Salir</span></button>
         <button type="button" class="btn" id="siguiente"><span class="txt">Siguiente: envase</span><span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
       </div>
     </aside>
     <div class="app-lienzo">
-      <span class="pista-lienzo">Toca la etiqueta para cambiar el texto</span>
+      <span class="pista-lienzo"><i></i>Toca la etiqueta para cambiar el texto</span>
       <div class="lienzo-foto">
         <img id="foto-app" alt="Vista previa de tu producto">
         <div class="etq-app t-minimal" id="etq-app" role="button" aria-label="Editar el texto de la etiqueta"><span class="capa"></span><div class="contenido"><b class="e-marca">Tu marca</b><span class="e-linea"></span><span class="e-producto">Producto</span><span class="e-detalle" hidden></span><span class="e-ml"></span></div></div>
@@ -559,7 +646,7 @@ h2{font-size:clamp(34px,4.6vw,58px);line-height:1.03}
   </div>
 </div>
 
-<div class="barra" id="barra"><a class="btn wa" data-msg="barra" href="#">Quiero mi línea propia<span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
+<div class="barra" id="barra"><button type="button" class="btn acento" data-abrir-estudio><svg class="chispa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Diseñar mi producto<span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button></div>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"¿Cuál es el pedido mínimo?","acceptedAnswer":{"@type":"Answer","text":"Depende del producto y del empaque que elijas. En la asesoría te damos el mínimo exacto para lo que quieres hacer."}},
@@ -620,7 +707,7 @@ h2{font-size:clamp(34px,4.6vw,58px);line-height:1.03}
   }
   document.querySelector('.mesa').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) poner(b.dataset.k, b.dataset.v); });
 
-  const entrada = $('#marca');
+  const entrada = $('#marca') || document.createElement('input');
   entrada.value = est.marca;
   entrada.addEventListener('input', () => {
     est.marca = entrada.value;
@@ -670,7 +757,7 @@ h2{font-size:clamp(34px,4.6vw,58px);line-height:1.03}
   }
   const abrir = origen => window.open('https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(mensaje(origen)), '_blank', 'noopener');
   document.querySelectorAll('.wa').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrir(a.dataset.msg); }));
-  $('#form-marca').addEventListener('submit', e => { e.preventDefault(); if (window.abrirEstudio) window.abrirEstudio(); else abrir('estudio'); });
+  addEventListener('storage', () => {});
 
   /* --- cabecera, barra fija y apariciones --- */
   const cab = $('#cabecera'), barra = $('#barra'), estudio = document.querySelector('.estudio');
@@ -691,6 +778,6 @@ h2{font-size:clamp(34px,4.6vw,58px);line-height:1.03}
   } else vistos.forEach(el => el.classList.add('visto'));
 })();
 </script>
-<script src="assets/estudio-app.js?v=5"></script>
+<script src="assets/estudio-app.js?v=7"></script>
 </body>
 </html>

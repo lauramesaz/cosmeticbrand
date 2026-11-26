@@ -107,11 +107,30 @@
   }
   function todo(fotoNueva) { pintarEtiqueta(fotoNueva); marcar(); resumen(); guardar(); }
 
+  /* --- guía: un globo que dice qué hacer después --- */
+  let tGuia, guiaVista = {};
+  function guia(clave, html, espera = 700) {
+    clearTimeout(tGuia);
+    if (guiaVista[clave]) return;
+    tGuia = setTimeout(() => {
+      guiaVista[clave] = true;
+      const g = $('#guia'); g.innerHTML = html; g.classList.add('ver');
+      const b = $('#siguiente'); b.classList.remove('llama'); void b.offsetWidth; b.classList.add('llama');
+    }, espera);
+  }
+  function sinGuia() { clearTimeout(tGuia); $('#guia').classList.remove('ver'); }
+  function marcaLista() {
+    const ok = d.marca.trim().length > 0;
+    $('#campo-marca').classList.toggle('lleno', ok);
+    if (ok) $('#campo-marca').classList.remove('error');
+    return ok;
+  }
+
   /* --- pasos, con historial (el "atrás" del celular regresa un paso) --- */
   function irA(n, conHistoria = true) {
     n = Math.max(1, Math.min(4, n));
     if (n === paso && conHistoria) return;
-    const antes = paso; paso = n;
+    const antes = paso; paso = n; sinGuia();
     if (conHistoria) history.pushState({ estudio: true, paso: n, n: (history.state && history.state.n || 0) + 1 }, '');
     document.querySelectorAll('.panel-paso').forEach(p => {
       const on = +p.dataset.paso === n; p.classList.toggle('on', on);
@@ -129,8 +148,9 @@
     app.dataset.paso = n;
     $('.panel-scroll').scrollTop = 0;
     if (n === 2) pintarEnvases();
-    if (n === 4) { resumen(); const c = $('.lienzo-foto'); c.classList.remove('celebra'); void c.offsetWidth; c.classList.add('celebra'); }
+    if (n === 4) { resumen(); const c = $('.lienzo-foto'); c.classList.remove('celebra'); void c.offsetWidth; c.classList.add('celebra'); guiaVista.p4 = false; guia('p4', 'Toca <b>Enviar a una asesora</b> y te ayudamos a hacerlo realidad.', 900); }
     if (n === 1 && matchMedia('(min-width:901px)').matches) setTimeout(() => $('#app-marca').focus(), 260);
+    if (n === 2) guia('p2a', 'Toca el envase que quieras. Si te gusta el marcado, toca <b>Siguiente</b>.', 1800);
     marcar();
   }
   function resumen() {
@@ -152,7 +172,8 @@
     if (heroMarca && heroMarca.value.trim()) d.marca = heroMarca.value;
     if (conEnvase && ENVASES.some(e => e.id === conEnvase)) { d.envase = conEnvase; d.elegidoAMano = true; d.producto = ENVASES.find(e => e.id === conEnvase).para[0]; }
     $('#app-marca').value = d.marca; $('#app-detalle').value = d.detalle; $('#app-otro').value = PRODUCTOS.includes(d.producto) ? '' : d.producto;
-    pintarProductos(); pintarEnvases(); todo(true);
+    pintarProductos(); pintarEnvases(); todo(true); marcaLista(); guiaVista = {};
+    $('#campo-marca').classList.remove('error');
     mostrar();
     history.pushState({ estudio: true, paso: 1, n: 1 }, '');
     paso = 0; irA(1, false);
@@ -187,15 +208,25 @@
       const r = recomendado(); if (r && !d.elegidoAMano) d.envase = r.id;
       pintarProductos(); todo(true);
     }
-    else if (b.dataset.envase) { d.envase = b.dataset.envase; d.elegidoAMano = true; todo(true); }
+    else if (b.dataset.envase) { d.envase = b.dataset.envase; d.elegidoAMano = true; todo(true); guia('p2', 'Buena elección. Ahora toca <b>Siguiente</b> para vestir la etiqueta.'); }
     else if (b.dataset.filtro) { filtro = b.dataset.filtro; document.querySelectorAll('[data-filtro]').forEach(x => x.setAttribute('aria-pressed', x === b)); pintarEnvases(); marcar(); }
-    else if (b.dataset.plantilla) { d.plantilla = b.dataset.plantilla; todo(); }
-    else if (b.dataset.papel) { d.papel = b.dataset.papel; todo(); }
-    else if (b.dataset.tinta) { d.tinta = b.dataset.tinta; todo(); }
+    else if (b.dataset.plantilla) { d.plantilla = b.dataset.plantilla; todo(); guia('p3', '¿Te gusta? Prueba otro papel o toca <b>Ver mi producto</b>.', 1200); }
+    else if (b.dataset.papel) { d.papel = b.dataset.papel; todo(); guia('p3', '¿Te gusta? Prueba otra tinta o toca <b>Ver mi producto</b>.', 1200); }
+    else if (b.dataset.tinta) { d.tinta = b.dataset.tinta; todo(); guia('p3', '¡Se ve muy bien! Toca <b>Ver mi producto</b>.', 1200); }
   });
-  $('#siguiente').addEventListener('click', () => { if (paso === 4) $('#enviar-diseno').click(); else irA(paso + 1); });
+  $('#siguiente').addEventListener('click', () => {
+    if (paso === 4) { $('#enviar-diseno').click(); return; }
+    if (paso === 1 && !marcaLista()) {
+      const c = $('#campo-marca'); c.classList.remove('error'); void c.offsetWidth; c.classList.add('error');
+      $('#app-marca').focus(); return;
+    }
+    irA(paso + 1);
+  });
   $('#atras').addEventListener('click', () => { if (paso === 1) cerrar(); else history.back(); });
-  $('#app-marca').addEventListener('input', ev => { d.marca = ev.target.value; todo(); });
+  $('#app-marca').addEventListener('input', ev => {
+    d.marca = ev.target.value; todo();
+    if (marcaLista() && d.marca.trim().length >= 2) guia('p1', '¡Así se ve tu marca! Cuando quieras, toca <b>Siguiente</b>.', 1100);
+  });
   $('#app-detalle').addEventListener('input', ev => { d.detalle = ev.target.value; todo(); });
   $('#app-otro').addEventListener('input', ev => { d.producto = ev.target.value.trim() || 'Producto'; pintarProductos(); $('#campo-otro').hidden = false; todo(); });
   ['#app-marca', '#app-detalle', '#app-otro'].forEach(s => $(s).addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); ev.target.blur(); irA(paso + 1); } }));
