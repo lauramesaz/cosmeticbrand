@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Diseña tu línea de cosméticos | CosmeticBrand</title>
+<meta name="description" content="Estudio de marca propia: splash, perfumes, cremas, geles y aguas de lino con tu marca y diseño exclusivo, para subir el ticket de tus tiendas.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Diseña en vivo la línea de cosméticos de tu marca">
+<meta name="theme-color" content="#08070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308070a'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Century Gothic,Questrial,Arial' font-size='20' fill='%23ff40d6'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://d8j0ntlcm91z4.cloudfront.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Manrope:wght@300;400;500;600;700;800&family=Questrial&display=swap">
+<style>
+:root{
+  --fondo:#f7f6f8; --blanco:#fff; --linea:#e7e3ea; --linea-osc:rgba(255,255,255,.12);
+  --oscuro:#08070a; --tinta:#0f0d12; --tenue:#5b5662; --tenue-osc:rgba(255,255,255,.66);
+  --fucsia:#ff40d6;      /* el del logo: solo C, B y detalles mínimos */
+  --acento:#b4189a;      /* fucsia hondo legible sobre claro */
+  --display:"Questrial","Century Gothic","Avenir Next",sans-serif;
+  --texto:"Manrope",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --lado:clamp(16px,5vw,64px); --seccion:clamp(80px,10vw,140px); --max:1220px;
+  --radio:24px; --isla:clamp(28px,4vw,48px);
+  --curva:cubic-bezier(.2,.8,.2,1); --lujo:cubic-bezier(.19,1,.22,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 17px/1.6 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;letter-spacing:-.03em;text-wrap:balance}
+p{margin:0}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--fucsia);outline-offset:3px}
+.env{max-width:var(--max);margin:0 auto;padding:0 var(--lado)}
+.ceja{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--texto);letter-spacing:.22em;text-transform:uppercase;color:var(--tenue)}
+.ceja::before{content:"";width:22px;height:1px;background:currentColor;opacity:.6}
+h2{font-size:clamp(34px,4.6vw,58px);line-height:1.03}
+.lead{font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:var(--tenue);max-width:34em}
+.bloque{padding:var(--seccion) 0;position:relative}
+.grano::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.4;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 10px 0 26px;border-radius:999px;border:0;cursor:pointer;
+  font:600 16px/1 var(--texto);background:#fff;color:var(--tinta);transition:transform .35s var(--curva),box-shadow .35s var(--curva);box-shadow:0 0 0 1px rgba(255,255,255,.2),0 18px 40px -16px rgba(255,64,214,.55)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.3),0 24px 50px -16px rgba(255,64,214,.75)}
+.btn .flecha{width:36px;height:36px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;transition:transform .35s var(--curva)}
+.btn:hover .flecha{transform:translateX(3px)}
+.btn .flecha svg{width:14px;height:14px}
+.nota{font-size:15px;color:var(--tenue);margin-top:14px}
+
+/* cabecera */
+.cabecera{position:fixed;inset:0 0 auto;z-index:50;transition:border-color .4s;border-bottom:1px solid transparent;color:#fff}
+.cabecera.solida{border-color:var(--linea-osc)}
+.cabecera.solida::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(8,7,10,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.cabecera .env{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:none}
+.logo{font-family:var(--display);font-size:22px;letter-spacing:-.01em;white-space:nowrap}
+.logo b{font-weight:400;color:var(--fucsia)}
+.cabecera .btn{min-height:44px;padding:0 6px 0 18px;font-size:14px;box-shadow:none;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2)}
+.cabecera .btn .flecha{width:32px;height:32px;background:#fff;color:var(--tinta)}
+
+/* ===== 1. ESTUDIO ===== */
+.estudio{position:relative;min-height:100svh;background:var(--oscuro);color:#fff;overflow:hidden;padding:96px 0 40px;display:flex;align-items:center}
+.estudio::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 45%,rgba(105,52,210,.32),transparent 70%),radial-gradient(40% 50% at 85% 85%,rgba(255,64,214,.14),transparent 70%)}
+.estudio .env{position:relative;z-index:2;width:100%;max-width:1400px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
+.estudio .ceja{color:var(--tenue-osc)}
+.estudio h1{font-size:clamp(40px,4.4vw,64px);line-height:1.03;margin-top:24px;max-width:11.5em}
+.estudio h1 span{color:rgba(255,255,255,.5)}
+.estudio .lead{color:var(--tenue-osc);margin-top:22px;max-width:30em}
+.firma{margin-top:34px;display:flex;gap:8px;padding:7px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);max-width:540px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.firma label{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0 6px 0 18px}
+.firma label svg{width:18px;height:18px;color:var(--fucsia);flex:none}
+.firma input{flex:1;min-width:0;height:54px;border:0;background:transparent;color:#fff;font:500 16px var(--texto);outline:none}
+.firma input::placeholder{color:rgba(255,255,255,.55)}
+.firma .btn{flex:none}
+.estudio .nota{color:var(--tenue-osc)}
+.sellos{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding-top:22px;border-top:1px solid var(--linea-osc);font-size:14px;color:var(--tenue-osc);max-width:540px}
+.sellos b{display:block;color:#fff;font:400 19px var(--display);letter-spacing:-.01em}
+
+.vitrina{position:relative}
+.foto{position:relative;aspect-ratio:4/5;max-height:min(68svh,700px);margin:0 auto;border-radius:30px;overflow:hidden;transform-style:preserve-3d;transition:transform .6s var(--curva);will-change:transform;
+  -webkit-mask-image:radial-gradient(62% 56% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(62% 56% at 50% 50%,#000 70%,transparent 100%)}
+.toma{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .8s var(--lujo),transform 1.2s var(--lujo)}
+.toma.on{opacity:1;transform:none}
+.toma img{width:100%;height:100%;object-fit:cover;display:block}
+.etq{position:absolute;container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;mix-blend-mode:multiply;color:var(--tinta-etq,#1d1a20);padding:0;overflow:hidden}
+.etq .marca{display:block;max-width:86%;font-family:var(--letra-etq,"Questrial"),sans-serif;font-weight:var(--peso-etq,400);font-style:var(--estilo-etq,normal);text-transform:var(--mayus-etq,uppercase);letter-spacing:var(--esp-etq,.14em);line-height:1.08;font-size:var(--t,15cqw);overflow-wrap:anywhere}
+.etq .tipo{display:block;font:600 5.6cqw var(--texto);letter-spacing:.22em;text-transform:uppercase;margin-top:7cqw;opacity:.62}
+.etq .linea-fina{display:block;width:22cqw;height:1px;background:currentColor;opacity:.35;margin-top:6cqw}
+.brillo{position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 30% at var(--bx,30%) var(--by,25%),rgba(255,255,255,.16),transparent 70%);mix-blend-mode:screen;opacity:0;transition:opacity .5s}
+.foto:hover .brillo{opacity:1}
+.mesa{position:relative;margin:-30px auto 0;width:min(100%,560px);z-index:3;padding:14px;border-radius:26px;background:rgba(20,17,26,.66);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.fila{display:flex;align-items:center;gap:10px}
+.fila+.fila{margin-top:12px;padding-top:12px;border-top:1px solid var(--linea-osc)}
+.fila small{flex:none;font:600 11.5px var(--texto);letter-spacing:.16em;text-transform:uppercase;color:var(--tenue-osc)}
+.productos{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.productos::-webkit-scrollbar{display:none}
+.prod{flex:1 0 auto;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 14px 4px 4px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--tenue-osc);font:500 14px var(--texto);cursor:pointer;transition:all .3s var(--curva)}
+.prod img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 40%}
+.prod:hover{color:#fff}
+.prod[aria-pressed=true]{background:#fff;color:var(--tinta)}
+.opciones{display:flex;flex:1;gap:8px 20px;align-items:center;flex-wrap:wrap}
+.opciones>div{display:flex;align-items:center;gap:8px}
+.letra{min-height:44px;padding:0 13px;border-radius:999px;border:1px solid var(--linea-osc);background:transparent;color:var(--tenue-osc);cursor:pointer;font-size:15px;transition:all .3s var(--curva)}
+.letra[aria-pressed=true]{background:#fff;color:var(--tinta);border-color:#fff}
+.tinta{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.tinta::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid #fff;opacity:0;transform:scale(.85);transition:all .3s var(--curva)}
+.tinta[aria-pressed=true]::after{opacity:1;transform:none}
+.pista{position:absolute;top:9%;left:50%;transform:translateX(-50%);z-index:3;font-size:13px;color:rgba(255,255,255,.8);padding:7px 14px;border-radius:999px;background:rgba(10,8,12,.45);border:1px solid var(--linea-osc);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap;transition:opacity .6s}
+.vitrina.usada .pista{opacity:0}
+
+/* fila de la línea completa */
+.coleccion{background:var(--oscuro);color:#fff;overflow:hidden;border-radius:var(--isla);margin:clamp(8px,1.2vw,14px) clamp(8px,1.2vw,14px) 0}
+.coleccion .cabeza{padding:clamp(56px,7vw,96px) var(--lado) 0;max-width:var(--max);margin:0 auto}
+.coleccion .ceja{color:var(--tenue-osc)}
+.coleccion .lead{color:var(--tenue-osc)}
+.fila-fotos{position:relative;margin-top:clamp(24px,4vw,48px);aspect-ratio:21/9}
+.fila-fotos img{width:100%;height:100%;object-fit:cover;display:block}
+.fila-fotos .etq .tipo{font-size:6.4cqw}
+.fila-fotos::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--oscuro),transparent 14%,transparent 86%,var(--oscuro))}
+.desliza{display:none}
+
+/* ===== 2. PARA QUIÉN ===== */
+.quien{padding:30px 0;background:var(--blanco);border-bottom:1px solid var(--linea)}
+.quien .env{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px}
+.quien p{font:600 12px var(--texto);letter-spacing:.2em;text-transform:uppercase;color:var(--tenue)}
+.quien ul{display:flex;flex-wrap:wrap;gap:8px 30px;list-style:none;margin:0;padding:0;font-family:var(--display);font-size:20px;color:var(--tinta)}
+.quien li{display:flex;align-items:center;gap:10px}
+.quien li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--fucsia)}
+
+/* ===== 3. DOLORES ===== */
+.cabeza{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 60px;align-items:end}
+.cabeza h2{margin-top:22px}
+.dolores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:64px;background:var(--linea);border-radius:var(--radio);overflow:hidden;border:1px solid var(--linea)}
+.dolor{background:var(--blanco);padding:30px 26px 34px;min-height:250px;display:flex;flex-direction:column}
+.dolor .n{font:500 13px var(--texto);color:var(--tenue)}
+.dolor h3{font-size:25px;line-height:1.15;margin-top:auto;padding-top:40px}
+.dolor p{margin-top:10px;color:var(--tenue);font-size:15.5px;line-height:1.55}
+.giro{margin-top:56px;font-family:var(--display);font-size:clamp(24px,2.8vw,36px);line-height:1.25;max-width:24em}
+.giro b{font-weight:400;color:var(--acento)}
+
+/* ===== 4. CALCULADORA ===== */
+.calc{margin-top:56px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px}
+.palancas{padding:34px;border-radius:var(--radio);background:var(--blanco);border:1px solid var(--linea);display:grid;gap:30px}
+.palanca label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15.5px;color:var(--tenue)}
+.palanca output{font:400 22px var(--display);color:var(--tinta);white-space:nowrap}
+.palanca input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin:6px 0 0}
+.palanca input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--tinta) var(--p,30%),var(--linea) var(--p,30%))}
+.palanca input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11.5px;border-radius:50%;background:#fff;border:1px solid var(--linea);box-shadow:0 6px 16px -6px rgba(40,10,60,.5),inset 0 0 0 7px var(--tinta)}
+.palanca input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:var(--linea)}
+.palanca input[type=range]::-moz-range-progress{height:3px;background:var(--tinta)}
+.palanca input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:7px solid var(--tinta)}
+.resultado{position:relative;overflow:hidden;padding:34px;border-radius:var(--radio);background:var(--oscuro);color:#fff;display:flex;flex-direction:column}
+.resultado::before{content:"";position:absolute;width:460px;height:460px;right:-200px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(130,70,255,.55),transparent 65%)}
+.resultado>*{position:relative;z-index:2}
+.resultado small{font:600 12px var(--texto);letter-spacing:.2em;text-transform:uppercase;color:var(--tenue-osc)}
+.resultado .cifra{font-family:var(--display);font-size:clamp(44px,5vw,66px);line-height:1;letter-spacing:-.04em;margin-top:18px}
+.resultado .anual{margin-top:12px;color:var(--tenue-osc)}
+.resultado .anual b{color:#fff;font-weight:600}
+.resultado .nota{margin-top:auto;padding-top:28px;color:var(--tenue-osc)}
+.resultado .btn{margin-top:18px;align-self:flex-start}
+
+/* ===== 5. LÍNEAS ===== */
+.oscuro{background:var(--oscuro);color:#fff;border-radius:var(--isla);margin:0 clamp(8px,1.2vw,14px);overflow:hidden}
+.oscuro .ceja{color:var(--tenue-osc)}
+.oscuro .lead{color:var(--tenue-osc)}
+.lineas{margin:56px 0 0;border-top:1px solid var(--linea-osc);list-style:none;padding:0}
+.linea{display:grid;grid-template-columns:64px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;padding:28px 6px;border-bottom:1px solid var(--linea-osc);position:relative;transition:padding .45s var(--curva)}
+.linea::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(130,70,255,.18),rgba(255,64,214,.08) 60%,transparent);opacity:0;transition:opacity .45s}
+.linea:hover{padding-left:18px}
+.linea:hover::before{opacity:1}
+.linea>*{position:relative}
+.linea .n{font:500 13px var(--texto);color:var(--tenue-osc)}
+.linea h3{font-size:clamp(26px,2.6vw,36px)}
+.linea p{color:var(--tenue-osc);font-size:15.5px}
+.linea .para{font-size:14px;color:#fff;justify-self:end;text-align:right}
+.linea .para i{font-style:normal;display:block;font:600 11.5px var(--texto);letter-spacing:.16em;text-transform:uppercase;color:var(--tenue-osc);margin-bottom:4px}
+
+/* ===== 6. POR QUÉ ===== */
+.tarjetas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:56px}
+.tarjeta{position:relative;min-height:340px;padding:30px;border-radius:var(--radio);background:var(--blanco);border:1px solid var(--linea);display:flex;flex-direction:column;overflow:hidden;transition:transform .5s var(--curva),box-shadow .5s,color .5s}
+.tarjeta::before{content:"";position:absolute;inset:-20%;opacity:0;transition:opacity .6s;filter:blur(36px);
+  background:radial-gradient(circle at 25% 75%,#5a25c4,transparent 55%),radial-gradient(circle at 80% 25%,#d63cc0,transparent 50%),#140f1c}
+.tarjeta>*{position:relative}
+.tarjeta:hover{transform:translateY(-6px);box-shadow:0 40px 70px -30px rgba(40,10,70,.6);color:#fff}
+.tarjeta:hover::before{opacity:1}
+.tarjeta .n{font:500 13px var(--texto);color:var(--tenue);transition:color .5s}
+.tarjeta h3{font-size:30px;line-height:1.1;margin-top:auto}
+.tarjeta p{margin-top:12px;color:var(--tenue);font-size:15.5px;transition:color .5s}
+.tarjeta:hover p,.tarjeta:hover .n{color:rgba(255,255,255,.78)}
+
+/* ===== 7. PASOS ===== */
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:56px}
+.paso{padding:28px 26px 30px;border-radius:var(--radio);background:var(--blanco);border:1px solid var(--linea)}
+.paso .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);font:500 14px var(--texto)}
+.paso:first-child .n{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.paso h3{font-size:25px;margin-top:40px}
+.paso p{margin-top:8px;color:var(--tenue);font-size:15.5px}
+
+/* ===== 8. PREGUNTAS ===== */
+.preguntas{max-width:860px;margin:52px auto 0;border-top:1px solid var(--linea)}
+.preguntas details{border-bottom:1px solid var(--linea)}
+.preguntas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:24px 4px;font:400 21px var(--display);min-height:44px}
+.preguntas summary::-webkit-details-marker{display:none}
+.preguntas summary i{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--linea);position:relative;transition:transform .4s var(--curva),background .4s}
+.preguntas summary i::before,.preguntas summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--tinta);transform:translate(-50%,-50%)}
+.preguntas summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.preguntas details[open] summary i{transform:rotate(45deg);background:var(--tinta)}
+.preguntas details[open] summary i::before,.preguntas details[open] summary i::after{background:#fff}
+.preguntas details p{padding:0 60px 26px 4px;color:var(--tenue)}
+
+/* ===== 9. CIERRE ===== */
+.cierre{text-align:center;margin-bottom:clamp(8px,1.2vw,14px)}
+.cierre::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 50% 100%,rgba(105,52,210,.45),transparent 70%)}
+.cierre .env{position:relative;z-index:2;display:grid;justify-items:center;gap:24px}
+.cierre h2{font-size:clamp(38px,5.6vw,72px);max-width:11em}
+.cierre .nota{color:var(--tenue-osc);margin-top:0}
+.pie{margin-top:clamp(64px,8vw,110px);padding-top:26px;border-top:1px solid var(--linea-osc);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:14px;color:var(--tenue-osc);width:100%;text-align:left}
+.pie .logo{color:#fff;font-size:18px}
+
+/* barra fija en celular */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(8,7,10,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--linea-osc);transform:translateY(110%);transition:transform .45s var(--curva);display:none}
+.barra .btn{width:100%}
+.barra.ver{transform:none}
+
+/* aparición */
+.js .aparece{opacity:0;transform:translateY(26px);transition:opacity 1s var(--lujo),transform 1s var(--lujo)}
+.js .aparece.visto{opacity:1;transform:none}
+.js .estudio .entra{opacity:0;transform:translateY(22px);animation:entra 1.2s var(--lujo) forwards}
+.estudio .entra:nth-child(2){animation-delay:.08s}.estudio .entra:nth-child(3){animation-delay:.16s}.estudio .entra:nth-child(4){animation-delay:.24s}.estudio .entra:nth-child(5){animation-delay:.32s}.estudio .entra:nth-child(6){animation-delay:.4s}
+@keyframes entra{to{opacity:1;transform:none}}
+
+/* ===== TABLET Y CELULAR ===== */
+@media (max-width:1000px){
+  .estudio .env{grid-template-columns:minmax(0,1fr)}
+  .dolores{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cabeza{grid-template-columns:minmax(0,1fr)}
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .tarjetas{grid-template-columns:minmax(0,1fr)}.tarjeta{min-height:0}.tarjeta h3{margin-top:40px}
+  .pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .linea{grid-template-columns:44px minmax(0,1fr);gap:6px 14px}
+  .linea p,.linea .para{grid-column:2;justify-self:start;text-align:left}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .logo{font-size:19px}
+  .cabecera .btn .largo{display:none}
+  .estudio{padding:84px 0 24px;min-height:auto;display:block}
+  .estudio h1{font-size:clamp(32px,9vw,40px);margin-top:14px}
+  .estudio .lead{display:none}
+  .estudio .nota{font-size:14px;margin-top:10px}
+  .firma{flex-direction:column;border-radius:26px;margin-top:18px;gap:6px}
+  .firma label{background:rgba(255,255,255,.06);border-radius:20px;padding:0 6px 0 16px}
+  .firma .btn{width:100%}
+  .sellos{display:none}
+  .vitrina{margin:6px calc(var(--lado) * -1) 0}
+  .foto{border-radius:0;max-height:none;aspect-ratio:4/4.4}
+  .mesa{width:calc(100% - 24px);padding:10px;margin-top:-40px}
+  .fila small{display:none}
+  .prod{padding:4px 12px 4px 4px;font-size:13.5px}.prod img{width:34px;height:34px}
+  .fila-fotos{aspect-ratio:auto;height:300px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .fila-fotos::-webkit-scrollbar{display:none}
+  .fila-fotos .lienzo{position:relative;height:100%;aspect-ratio:21/9}
+  .fila-fotos::after{display:none}
+  .desliza{display:block;text-align:center;font-size:14px;color:var(--tenue-osc);padding:14px 0 30px}
+  .quien ul{font-size:17px;gap:6px 20px}
+  .dolores{grid-template-columns:minmax(0,1fr);margin-top:40px}
+  .dolor{min-height:0}.dolor h3{padding-top:22px}
+  .palancas,.resultado{padding:24px}
+  .resultado .btn,.cierre .btn{width:100%}
+  .pasos{grid-template-columns:minmax(0,1fr)}
+  .preguntas summary{font-size:18px}
+  .preguntas details p{padding-right:4px}
+  .barra{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .aparece,.js .estudio .entra{opacity:1;transform:none}
+}
+.captura .aparece,.captura .estudio .entra{opacity:1!important;transform:none!important;animation:none!important}
+</style>
+<link rel="stylesheet" href="assets/estudio-app.css?v=3">
+</head>
+<body>
+
+<header class="cabecera" id="cabecera">
+  <div class="env">
+    <a class="logo" href="#inicio" aria-label="CosmeticBrand, inicio"><b>C</b>osmetic<b>B</b>rand</a>
+    <a class="btn wa" data-msg="cabecera" href="#">Asesoría<span class="largo">&#8202;por WhatsApp</span><span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- 1 · ESTUDIO 3D -->
+<section class="estudio grano" aria-labelledby="titulo">
+  <div class="env">
+    <div class="texto">
+      <span class="ceja entra">Estudio de marca propia</span>
+      <h1 id="titulo" class="entra">Diseña en vivo la línea de cosméticos de tu marca. <span>Nosotros la fabricamos.</span></h1>
+      <p class="lead entra">Escribe tu marca, elige el envase y la etiqueta, y míralo en vivo. Así de exclusivos hacemos splash, perfumes, cremas y geles para que cada cliente se lleve algo más de tu tienda.</p>
+      <form class="firma entra" id="form-marca" autocomplete="off">
+        <label for="marca">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l3 3"/></svg>
+          <input id="marca" name="marca" maxlength="22" placeholder="Escribe tu marca en la etiqueta" aria-label="Nombre de tu marca">
+        </label>
+        <button class="btn" type="submit">Diseñar mi producto<span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+      </form>
+      <p class="nota entra">Gratis y en 1 minuto. Al final se lo envías a una asesora por WhatsApp.</p>
+      <div class="sellos entra">
+        <div><b>Diseño exclusivo</b>para cada cliente</div>
+        <div><b>Desarrollo propio</b>e innovación</div>
+        <div><b>Calidad</b>que se siente</div>
+      </div>
+    </div>
+
+    <div class="vitrina" id="vitrina">
+      <div class="foto" id="foto">
+        <div class="toma on" data-p="perfume"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EEBPGDLtm2PxOCJZ18SHldD4hQ/hf_20261126_225455_09dec43f-f476-4f12-8096-1ce7dda876f0.png" alt="Perfume con tu marca en la etiqueta" fetchpriority="high"><div class="etq" style="left:32.6%;top:46.8%;width:35%;height:17.8%"><b class="marca">Tu marca</b><span class="tipo">Eau de parfum</span></div></div>
+        <div class="toma" data-p="splash"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EEBPGDLtm2PxOCJZ18SHldD4hQ/hf_20261126_225455_fcdf8db3-2cf3-4c5a-95ae-13e11c0d1349.png" alt="Body splash con tu marca" loading="lazy"><div class="etq" style="left:37.7%;top:41.9%;width:24.9%;height:34.7%"><b class="marca">Tu marca</b><span class="linea-fina"></span><span class="tipo">Body splash</span></div></div>
+        <div class="toma" data-p="crema"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EEBPGDLtm2PxOCJZ18SHldD4hQ/hf_20261126_225455_ba6b2eba-05fc-4a7b-820e-c6db6aa51497.png" alt="Crema corporal con tu marca" loading="lazy"><div class="etq" style="left:21.2%;top:53.8%;width:58.2%;height:14.8%"><b class="marca">Tu marca</b><span class="tipo">Crema corporal</span></div></div>
+        <div class="toma" data-p="gel"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EEBPGDLtm2PxOCJZ18SHldD4hQ/hf_20261126_225456_269c5c64-27a2-4d82-823b-dae8e3e39464.png" alt="Gel antibacterial con tu marca" loading="lazy"><div class="etq" style="left:33.8%;top:47.6%;width:32.6%;height:28.9%"><b class="marca">Tu marca</b><span class="linea-fina"></span><span class="tipo">Gel antibacterial</span></div></div>
+        <span class="brillo"></span>
+      </div>
+      <div class="mesa" role="group" aria-label="Mira tu marca en cada producto">
+        <div class="fila"><small>Mírala en</small><div class="productos" id="productos"></div></div>
+        <button type="button" class="abrir-estudio" data-abrir-estudio><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Diseñar mi producto en 4 pasos</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · PARA QUIÉN -->
+<section class="quien" aria-label="Para quién es">
+  <div class="env">
+    <p>Hecho para marcas de</p>
+    <ul><li>Moda y textiles</li><li>Hogar y decoración</li><li>Cadenas y retail</li><li>Regalos corporativos</li></ul>
+  </div>
+</section>
+
+<!-- 2b · LA LÍNEA COMPLETA -->
+<section class="coleccion" aria-labelledby="t-col">
+  <div class="cabeza">
+    <div><span class="ceja aparece">Tu línea completa</span>
+    <h2 id="t-col" class="aparece">Seis productos. Un solo nombre: el tuyo.</h2></div>
+    <p class="lead aparece">Así se vería tu marca en toda la línea. Cada frasco, etiqueta y aroma se diseña para ti.</p>
+  </div>
+  <div class="fila-fotos aparece" id="fila-fotos"><div class="lienzo">
+    <img src="https://d8j0ntlcm91z4.cloudfront.net/user_3EEBPGDLtm2PxOCJZ18SHldD4hQ/hf_20261126_225455_fe0f51d8-441b-4344-99d5-98ca75c58440.png" alt="Línea de seis productos con tu marca" loading="lazy">
+    <div class="etq" style="left:9.2%;top:37.8%;width:7.3%;height:35.9%"><b class="marca">Tu marca</b><span class="tipo">Body splash</span></div>
+    <div class="etq" style="left:22.6%;top:52.3%;width:9%;height:23.1%"><b class="marca">Tu marca</b><span class="tipo">Parfum</span></div>
+    <div class="etq" style="left:36.6%;top:63.6%;width:14.8%;height:17.7%"><b class="marca">Tu marca</b><span class="tipo">Crema</span></div>
+    <div class="etq" style="left:55.8%;top:50.7%;width:9.4%;height:24%"><b class="marca">Tu marca</b><span class="tipo">Gel</span></div>
+    <div class="etq" style="left:70.7%;top:45.8%;width:5.7%;height:28.6%"><b class="marca">Tu marca</b><span class="tipo">Lino</span></div>
+    <div class="etq" style="left:82.1%;top:38%;width:9.3%;height:38%"><b class="marca">Tu marca</b><span class="tipo">Limpiador</span></div>
+  </div></div>
+  <p class="desliza">Desliza para ver toda la línea →</p>
+  <div style="display:flex;justify-content:center;padding:8px var(--lado) clamp(48px,6vw,80px)"><button type="button" class="btn" data-abrir-estudio>Diseñar mi producto<span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button></div>
+</section>
+
+<!-- 3 · LO QUE PASA EN TU TIENDA -->
+<section class="bloque" aria-labelledby="t-dolor">
+  <div class="env">
+    <div class="cabeza">
+      <div><span class="ceja aparece">Lo que pasa en muchas tiendas</span>
+      <h2 id="t-dolor" class="aparece">Tu cliente ya entró, ya eligió y está en la caja.</h2></div>
+      <p class="lead aparece">Es el mejor momento para ofrecerle algo pequeño, con tu nombre. Casi ninguna marca lo aprovecha.</p>
+    </div>
+    <div class="dolores aparece">
+      <article class="dolor"><span class="n">01</span><h3>Compra la prenda y se va</h3><p>No hay nada a la mano que complemente lo que ya eligió.</p></article>
+      <article class="dolor"><span class="n">02</span><h3>El ticket no se mueve</h3><p>Traer más gente cuesta. Venderle más a quien ya entró, no tanto.</p></article>
+      <article class="dolor"><span class="n">03</span><h3>Vendes marcas ajenas</h3><p>Cada venta le construye la marca a otro, no a ti.</p></article>
+      <article class="dolor"><span class="n">04</span><h3>Crear tu línea parece eterno</h3><p>Fórmulas, aromas, empaques y permisos: nadie sabe por dónde empezar.</p></article>
+    </div>
+    <p class="giro aparece">No te falta tráfico. Te falta <b>el producto que se lleva sin pensarlo</b>, con tu nombre.</p>
+  </div>
+</section>
+
+<!-- 4 · CALCULADORA -->
+<section class="bloque" id="calculadora" aria-labelledby="t-calc" style="padding-top:0">
+  <div class="env">
+    <div class="cabeza">
+      <div><span class="ceja aparece">Haz la cuenta en 20 segundos</span>
+      <h2 id="t-calc" class="aparece">¿Cuánto podría sumar a tus ventas?</h2></div>
+      <p class="lead aparece">Mueve las barras con los números de tus tiendas. Tus datos viajan con tu mensaje para que la asesoría sea concreta.</p>
+    </div>
+    <div class="calc aparece">
+      <div class="palancas">
+        <div class="palanca"><label for="c-clientes">Clientes que compran al mes <output id="o-clientes">4.000</output></label><input type="range" id="c-clientes" min="500" max="50000" step="500" value="4000"></div>
+        <div class="palanca"><label for="c-cuantos">De cada 100, ¿cuántos agregarían uno? <output id="o-cuantos">10</output></label><input type="range" id="c-cuantos" min="2" max="30" step="1" value="10"></div>
+        <div class="palanca"><label for="c-precio">Precio del producto <output id="o-precio">$35.000</output></label><input type="range" id="c-precio" min="10000" max="90000" step="1000" value="35000"></div>
+      </div>
+      <div class="resultado grano">
+        <small>Ventas nuevas al mes</small>
+        <div class="cifra" id="r-mes">$14.000.000</div>
+        <p class="anual">En un año: <b id="r-anio">$168.000.000</b></p>
+        <p class="nota">Es un ejemplo con tus números: son ventas, no ganancia.</p>
+        <a class="btn wa" data-msg="calculadora" href="#">Revisar mis números<span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · LÍNEAS -->
+<section class="oscuro bloque grano" aria-labelledby="t-lineas">
+  <div class="env" style="position:relative;z-index:2">
+    <div class="cabeza">
+      <div><span class="ceja aparece">Lo que fabricamos</span>
+      <h2 id="t-lineas" class="aparece">Seis líneas. Todas con tu nombre.</h2></div>
+      <p class="lead aparece">Empieza con una y crece cuando veas cómo se vende. Fórmula, aroma, frasco y empaque se piensan para tu marca.</p>
+    </div>
+    <ul class="lineas">
+      <li class="linea aparece"><span class="n">01</span><h3>Splash</h3><p>Liviano y de precio amable: el que más sube el ticket.</p><span class="para"><i>Ideal para</i>Moda y tiendas juveniles</span></li>
+      <li class="linea aparece"><span class="n">02</span><h3>Perfumes</h3><p>Un aroma propio convierte tu marca en una sensación.</p><span class="para"><i>Ideal para</i>Marcas que quieren verse premium</span></li>
+      <li class="linea aparece"><span class="n">03</span><h3>Cremas</h3><p>De manos y cuerpo: se usan a diario y recuerdan tu marca.</p><span class="para"><i>Ideal para</i>Moda, hogar y kits de regalo</span></li>
+      <li class="linea aparece"><span class="n">04</span><h3>Gel antibacterial</h3><p>Tamaño bolsillo, compra por impulso junto a la caja.</p><span class="para"><i>Ideal para</i>Retail y regalos de empresa</span></li>
+      <li class="linea aparece"><span class="n">05</span><h3>Agua de lino</h3><p>Tu tienda huele igual en la ropa y la cama del cliente.</p><span class="para"><i>Ideal para</i>Textil, ropa de cama y decoración</span></li>
+      <li class="linea aparece"><span class="n">06</span><h3>Aseo y desinfección</h3><p>Limpieza con tu marca para el hogar o tu operación.</p><span class="para"><i>Ideal para</i>Hogar, cadenas e institucional</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6 · POR QUÉ -->
+<section class="bloque" aria-labelledby="t-porque">
+  <div class="env">
+    <div class="cabeza">
+      <div><span class="ceja aparece">Por qué CosmeticBrand</span>
+      <h2 id="t-porque" class="aparece">Lo que más valoran las marcas que trabajan con nosotros</h2></div>
+    </div>
+    <div class="tarjetas">
+      <article class="tarjeta aparece"><span class="n">01 · Calidad</span><h3>Calidad que se siente</h3><p>Texturas y aromas que dejan bien parada a tu marca. El cliente vuelve porque le gustó.</p></article>
+      <article class="tarjeta aparece"><span class="n">02 · Desarrollo</span><h3>Innovación en cada fórmula</h3><p>Creamos y probamos fórmulas nuevas para que tu línea no se parezca a la de nadie.</p></article>
+      <article class="tarjeta aparece"><span class="n">03 · Diseño</span><h3>Diseño exclusivo</h3><p>Frasco, etiqueta y empaque pensados solo para tu marca. Lo que hacemos contigo no lo tiene nadie más.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · PASOS -->
+<section class="bloque" aria-labelledby="t-pasos" style="padding-top:0">
+  <div class="env">
+    <div class="cabeza">
+      <div><span class="ceja aparece">Así creamos tu línea</span>
+      <h2 id="t-pasos" class="aparece">De la idea a tu vitrina, en 4 pasos</h2></div>
+    </div>
+    <div class="pasos">
+      <div class="paso aparece"><span class="n">1</span><h3>Te escuchamos</h3><p>Tu marca, tu cliente, tus tiendas y el precio al que quieres vender.</p></div>
+      <div class="paso aparece"><span class="n">2</span><h3>Desarrollamos</h3><p>Fórmula y aroma, con muestras para que pruebes antes de decidir.</p></div>
+      <div class="paso aparece"><span class="n">3</span><h3>Diseñamos</h3><p>Frasco, etiqueta y empaque con la identidad de tu marca.</p></div>
+      <div class="paso aparece"><span class="n">4</span><h3>Producimos</h3><p>Te entregamos la línea lista para poner junto a la caja.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · PREGUNTAS -->
+<section class="bloque" aria-labelledby="t-faq" style="padding-top:0">
+  <div class="env">
+    <div style="text-align:center"><span class="ceja aparece">Preguntas</span>
+    <h2 id="t-faq" class="aparece" style="margin-top:22px">Antes de empezar</h2></div>
+    <div class="preguntas">
+      <details class="aparece"><summary>¿Cuál es el pedido mínimo?<i></i></summary><p>Depende del producto y del empaque que elijas. En la asesoría te damos el mínimo exacto para lo que quieres hacer.</p></details>
+      <details class="aparece"><summary>¿Puedo empezar con un solo producto?<i></i></summary><p>Sí. Muchas marcas arrancan con un producto, como un splash o un gel, y amplían la línea cuando ven cómo se vende.</p></details>
+      <details class="aparece"><summary>¿Ustedes diseñan el frasco y la etiqueta?<i></i></summary><p>Sí. Hacemos el diseño personalizado para cada cliente, con tu logo, tus colores y el estilo de tu marca.</p></details>
+      <details class="aparece"><summary>¿Puedo tener un aroma solo para mi marca?<i></i></summary><p>Sí. Desarrollamos el aroma contigo para que tu línea huela a tu marca y no a la de otro.</p></details>
+      <details class="aparece"><summary>¿Los productos tienen permiso sanitario?<i></i></summary><p>Sí. Te acompañamos con la notificación sanitaria ante el INVIMA para que vendas tranquilo.</p></details>
+      <details class="aparece"><summary>¿Cuánto se demora?<i></i></summary><p>Depende de si partimos de una fórmula base o creamos una nueva. En la asesoría te damos el cronograma con fechas.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · CIERRE -->
+<section class="oscuro cierre bloque grano" aria-labelledby="t-cierre">
+  <div class="env">
+    <span class="ceja aparece">Tu próxima colección</span>
+    <h2 id="t-cierre" class="aparece">Puede tener aroma. Y tu nombre.</h2>
+    <a class="btn wa aparece" data-msg="cierre" href="#">Quiero mi línea propia<span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <p class="nota">Te responde una asesora por WhatsApp</p>
+    <footer class="pie">
+      <span class="logo"><b>C</b>osmetic<b>B</b>rand SAS</span>
+      <span>Cosméticos de marca propia · Colombia</span>
+      <span>Maqueta de diseño · datos por confirmar</span>
+    </footer>
+  </div>
+</section>
+</main>
+
+<!-- ESTUDIO DE DISEÑO (pantalla completa) -->
+<div class="app" id="app" role="dialog" aria-modal="true" aria-label="Estudio de diseño de CosmeticBrand" aria-hidden="true" data-paso="1">
+  <header class="app-barra">
+    <span class="logo"><b>C</b>osmetic<b>B</b>rand</span>
+    <nav class="pasos-app" aria-label="Pasos del diseño">
+      <button type="button" class="paso-app" data-ir="1" aria-current="step"><i>1</i><span>Tu marca</span></button>
+      <button type="button" class="paso-app" data-ir="2"><i>2</i><span>Envase</span></button>
+      <button type="button" class="paso-app" data-ir="3"><i>3</i><span>Etiqueta</span></button>
+      <button type="button" class="paso-app" data-ir="4"><i>4</i><span>Listo</span></button>
+    </nav>
+    <span class="paso-texto" id="paso-texto" aria-live="polite">Paso 1 de 4 · Tu marca</span>
+    <button type="button" class="cerrar-app" aria-label="Cerrar el estudio"><span class="txt">Cerrar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="progreso" aria-hidden="true"><i id="progreso"></i></span>
+  </header>
+  <div class="app-cuerpo">
+    <aside class="app-panel">
+      <div class="panel-scroll">
+        <section class="panel-paso on" data-paso="1">
+          <span class="num">Paso 1</span>
+          <h3>¿Cómo se llama tu marca?</h3>
+          <p>Escríbela y mírala impresa en el frasco, al instante.</p>
+          <label class="campo-grande"><input id="app-marca" maxlength="22" placeholder="Ej. Casa Lunaria" autocomplete="off" aria-label="Nombre de tu marca"></label>
+          <div class="grupo"><small>¿Qué producto quieres hacer?</small><div class="chips-app" id="productos-app"></div>
+            <label class="campo" id="campo-otro" hidden><input id="app-otro" maxlength="26" placeholder="Escribe tu producto" autocomplete="off" aria-label="Tu producto"></label>
+            <span class="ayuda">Te recomendamos el envase ideal para ese producto.</span></div>
+          <div class="grupo"><small>Aroma o detalle <em>Opcional</em></small><label class="campo" style="margin-top:0"><input id="app-detalle" maxlength="26" placeholder="Ej. Vainilla y coco" autocomplete="off" aria-label="Aroma o detalle"></label></div>
+        </section>
+        <section class="panel-paso" data-paso="2">
+          <span class="num">Paso 2</span>
+          <h3>Elige el envase</h3>
+          <p>Los más pedidos por las marcas, en vidrio y en plástico.</p>
+          <div class="filtros"><button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button><button type="button" class="filtro" data-filtro="vidrio" aria-pressed="false">Vidrio</button><button type="button" class="filtro" data-filtro="pet" aria-pressed="false">Plástico</button></div>
+          <div class="envases" id="envases"></div>
+        </section>
+        <section class="panel-paso" data-paso="3">
+          <span class="num">Paso 3</span>
+          <h3>Viste la etiqueta</h3>
+          <p>Prueba combinaciones: el frasco cambia al tocar.</p>
+          <div class="grupo"><small>Estilo de letra</small><div class="plantillas" id="plantillas"></div></div>
+          <div class="grupo"><small>Papel</small><div class="colores" id="papeles"></div></div>
+          <div class="grupo"><small>Tinta</small><div class="colores" id="tintas-app"></div></div>
+        </section>
+        <section class="panel-paso" data-paso="4">
+          <span class="num">Paso 4</span>
+          <h3>Tu producto está listo</h3>
+          <p>Revisa y cambia lo que quieras. Luego envíalo o guárdalo.</p>
+          <div class="resumen" id="resumen"></div>
+          <div class="acciones-final">
+            <button type="button" class="btn" id="enviar-diseno"><span class="txt">Enviar mi diseño a una asesora</span><span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+            <button type="button" class="btn borde" id="descargar-diseno"><span class="txt">Guardar la imagen</span><span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></span></button>
+          </div>
+          <p class="nota-app">Te responde una asesora por WhatsApp en horario hábil. El diseño final lo afinamos contigo.</p>
+          <button type="button" class="reiniciar" id="reiniciar">Empezar un diseño nuevo</button>
+        </section>
+      </div>
+      <div class="panel-pie">
+        <button type="button" class="btn atras" id="atras"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg><span class="txt">Salir</span></button>
+        <button type="button" class="btn" id="siguiente"><span class="txt">Siguiente: envase</span><span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+      </div>
+    </aside>
+    <div class="app-lienzo">
+      <span class="pista-lienzo">Toca la etiqueta para cambiar el texto</span>
+      <div class="lienzo-foto">
+        <img id="foto-app" alt="Vista previa de tu producto">
+        <div class="etq-app t-minimal" id="etq-app" role="button" aria-label="Editar el texto de la etiqueta"><span class="capa"></span><div class="contenido"><b class="e-marca">Tu marca</b><span class="e-linea"></span><span class="e-producto">Producto</span><span class="e-detalle" hidden></span><span class="e-ml"></span></div></div>
+      </div>
+      <span class="lienzo-info" id="info-envase"></span>
+      <button type="button" class="zoom-etq" id="zoom-etq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg><span class="txt">Acercar</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="barra" id="barra"><a class="btn wa" data-msg="barra" href="#">Quiero mi línea propia<span class="flecha"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Cuál es el pedido mínimo?","acceptedAnswer":{"@type":"Answer","text":"Depende del producto y del empaque que elijas. En la asesoría te damos el mínimo exacto para lo que quieres hacer."}},
+{"@type":"Question","name":"¿Puedo empezar con un solo producto?","acceptedAnswer":{"@type":"Answer","text":"Sí. Muchas marcas arrancan con un producto, como un splash o un gel, y amplían la línea cuando ven cómo se vende."}},
+{"@type":"Question","name":"¿Ustedes diseñan el frasco y la etiqueta?","acceptedAnswer":{"@type":"Answer","text":"Sí. Hacemos el diseño personalizado para cada cliente, con tu logo, tus colores y el estilo de tu marca."}}
+]}</script>
+<script>
+(function(){
+  const NUMERO = '';   // POR CONFIRMAR: WhatsApp de CosmeticBrand (ej. 573001234567). Vacío = WhatsApp deja elegir el chat.
+  const $ = s => document.querySelector(s);
+  if (location.search.includes('captura')) document.documentElement.classList.add('captura');
+
+  /* --- opciones de la vitrina --- */
+  const PRODUCTOS = [['perfume','Perfume'],['splash','Splash'],['crema','Crema'],['gel','Gel']];
+  const LETRAS = [
+    ['minimal','Minimal',{l:'"Questrial"',p:400,e:'normal',m:'uppercase',s:'.14em',t:'15cqw'}],
+    ['clasica','Clásica',{l:'"Cormorant Garamond"',p:500,e:'italic',m:'none',s:'.01em',t:'22cqw'}],
+    ['moderna','Moderna',{l:'"Manrope"',p:800,e:'normal',m:'uppercase',s:'-.02em',t:'15cqw'}]
+  ];
+  const TINTAS = [['negra','#1d1a20'],['fucsia','#c2189f'],['dorada','#a8843c']];
+  const est = {producto:'perfume', letra:'minimal', tinta:'negra', marca:''};
+  try { est.marca = localStorage.getItem('cb-marca') || ''; const g = JSON.parse(localStorage.getItem('cb-diseno') || '{}'); if (g.plantilla) est.letra = g.plantilla; if (g.tinta) est.tinta = g.tinta; } catch (e) {}
+  const fotos = {};
+  document.querySelectorAll('.toma').forEach(t => fotos[t.dataset.p] = t.querySelector('img').src);
+
+  $('#productos').innerHTML = PRODUCTOS.map(([k,n]) => `<button type="button" class="prod" data-k="producto" data-v="${k}" aria-pressed="${k===est.producto}"><img src="${fotos[k]}" alt="">${n}</button>`).join('');
+  if ($('#letras')) $('#letras').innerHTML = LETRAS.map(([k,n,f]) => `<button type="button" class="letra" data-k="letra" data-v="${k}" aria-pressed="${k===est.letra}" style="font-family:${f.l};font-style:${f.e};font-weight:${f.p}">${n}</button>`).join(' ');
+  if ($('#tintas')) $('#tintas').innerHTML = TINTAS.map(([k,c]) => `<button type="button" class="tinta" data-k="tinta" data-v="${k}" aria-pressed="${k===est.tinta}" aria-label="Tinta ${k}" title="Tinta ${k}" style="background:${c}"></button>`).join('');
+
+  const nombre = (lista, k) => lista.find(x => x[0] === k)[1];
+  const descripcion = () => `${nombre(PRODUCTOS, est.producto).toLowerCase()} con letra ${nombre(LETRAS, est.letra).toLowerCase()} y tinta ${est.tinta}`;
+
+  /* encoge el nombre si no cabe en la etiqueta */
+  function ajustar(){
+    document.querySelectorAll('.etq').forEach(e => {
+      const m = e.querySelector('.marca');
+      m.style.fontSize = '';
+      let t = parseFloat(getComputedStyle(m).fontSize);
+      let n = 0;
+      while ((m.scrollWidth > e.clientWidth * .86 || e.scrollHeight > e.clientHeight * 1.02) && t > 6 && n++ < 40) { t *= .92; m.style.fontSize = t + 'px'; }
+    });
+  }
+  function pintar(){
+    const f = LETRAS.find(x => x[0] === est.letra)[2], r = document.documentElement.style;
+    r.setProperty('--letra-etq', f.l); r.setProperty('--peso-etq', f.p); r.setProperty('--estilo-etq', f.e);
+    r.setProperty('--mayus-etq', f.m); r.setProperty('--esp-etq', f.s); r.setProperty('--t', f.t);
+    r.setProperty('--tinta-etq', nombre(TINTAS, est.tinta));
+    const txt = est.marca.trim() || 'Tu marca';
+    document.querySelectorAll('.etq .marca').forEach(m => m.textContent = txt);
+    document.querySelectorAll('.toma').forEach(t => t.classList.toggle('on', t.dataset.p === est.producto));
+    ajustar();
+  }
+  function poner(k, v){
+    est[k] = v;
+    document.querySelectorAll(`[data-k="${k}"]`).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+    $('#vitrina').classList.add('usada');
+    pintar();
+  }
+  document.querySelector('.mesa').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) poner(b.dataset.k, b.dataset.v); });
+
+  const entrada = $('#marca');
+  entrada.value = est.marca;
+  entrada.addEventListener('input', () => {
+    est.marca = entrada.value;
+    try { localStorage.setItem('cb-marca', est.marca); } catch (e) {}
+    $('#vitrina').classList.add('usada');
+    pintar();
+  });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(pintar);
+  addEventListener('resize', ajustar);
+  document.querySelectorAll('.etq img, .toma img, #fila-fotos img').forEach(i => i.addEventListener('load', ajustar));
+  pintar();
+
+  /* la foto se inclina con el mouse y un brillo recorre el vidrio */
+  const foto = $('#foto');
+  if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+    foto.addEventListener('pointermove', e => {
+      const r = foto.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      foto.style.transform = `perspective(1200px) rotateY(${(x - .5) * 7}deg) rotateX(${(.5 - y) * 6}deg)`;
+      foto.style.setProperty('--bx', x * 100 + '%'); foto.style.setProperty('--by', y * 100 + '%');
+    });
+    foto.addEventListener('pointerleave', () => { foto.style.transform = ''; });
+  }
+
+  /* --- calculadora --- */
+  const pesos = n => '$' + Math.round(n).toLocaleString('es-CO');
+  const cifra = n => n.toLocaleString('es-CO');
+  let ultimo = {};
+  const pintaBarra = i => i.style.setProperty('--p', ((i.value - i.min) / (i.max - i.min) * 100) + '%');
+  function calcular(){
+    ['#c-clientes','#c-cuantos','#c-precio'].forEach(s => pintaBarra($(s)));
+    const c = +$('#c-clientes').value, k = +$('#c-cuantos').value, p = +$('#c-precio').value, mes = c * k / 100 * p;
+    $('#o-clientes').textContent = cifra(c); $('#o-cuantos').textContent = k; $('#o-precio').textContent = pesos(p);
+    $('#r-mes').textContent = pesos(mes); $('#r-anio').textContent = pesos(mes * 12);
+    ultimo = {c, k, p};
+  }
+  ['#c-clientes','#c-cuantos','#c-precio'].forEach(s => $(s).addEventListener('input', calcular));
+  calcular();
+
+  /* --- WhatsApp: dice de dónde viene y lleva el diseño --- */
+  function mensaje(origen){
+    const m = est.marca.trim();
+    const yo = m ? `Hola, soy de ${m}.` : 'Hola.';
+    const base = ' Vengo de la página de CosmeticBrand';
+    if (origen === 'calculadora') return `${yo}${base} e hice la cuenta: unos ${cifra(ultimo.c)} clientes al mes, ${ultimo.k} de cada 100 agregarían un producto de ${pesos(ultimo.p)}. Quiero revisar estos números con un asesor.`;
+    if (origen === 'estudio') return `${yo}${base}. Diseñé en la página: ${descripcion()}${m ? ', con la etiqueta de ' + m : ''}. Quiero asesoría para crear mi línea.`;
+    return `${yo}${base} y quiero asesoría para crear la línea de cosméticos de mi marca.`;
+  }
+  const abrir = origen => window.open('https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(mensaje(origen)), '_blank', 'noopener');
+  document.querySelectorAll('.wa').forEach(a => a.addEventListener('click', e => { e.preventDefault(); abrir(a.dataset.msg); }));
+  $('#form-marca').addEventListener('submit', e => { e.preventDefault(); if (window.abrirEstudio) window.abrirEstudio(); else abrir('estudio'); });
+
+  /* --- cabecera, barra fija y apariciones --- */
+  const cab = $('#cabecera'), barra = $('#barra'), estudio = document.querySelector('.estudio');
+  function alBajar(){
+    cab.classList.toggle('solida', scrollY > 20);
+    barra.classList.toggle('ver', scrollY > estudio.offsetHeight * .8);
+  }
+  addEventListener('scroll', alBajar, {passive:true}); alBajar();
+  const vistos = document.querySelectorAll('.aparece');
+  if ('IntersectionObserver' in window && !document.documentElement.classList.contains('captura')) {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target, hermanos = [...el.parentElement.children].filter(x => x.classList.contains('aparece'));
+      el.style.transitionDelay = Math.min(hermanos.indexOf(el), 5) * 80 + 'ms';
+      el.classList.add('visto'); io.unobserve(el);
+    }), {rootMargin:'0px 0px -8% 0px'});
+    vistos.forEach(el => io.observe(el));
+  } else vistos.forEach(el => el.classList.add('visto'));
+})();
+</script>
+<script src="assets/estudio-app.js?v=5"></script>
+</body>
+</html>
